@@ -9,7 +9,9 @@ We distinguish two types of client:
 ## ID  Token
 
 The first type only needs to obtain an ID Token which contains the unique identifier of the user - e.g. the `sub`. This can be achieved by making  an authorize call to the OIDC endpoint:
-* https://oidc.surfconext.nl/authorize?response_type=id_token&client_id=client_id&scope=openid&redirect_uri=redirect_uri
+```
+https://oidc.surfconext.nl/authorize?response_type=id_token&client_id=client_id&scope=openid&redirect_uri=redirect_uri
+```
 
 The Service Provider (e.g. OIDC client) will have received the client_id out-of-band. The redirect_uri must equals the redirect_uri that was communicatied out-of-band with SURFnet. The response - after successful authentication of the user - contains the id_token in the fragment part of the url:
 
@@ -40,10 +42,14 @@ The sub is the unique identifier.
 ## Access Token
 
 The Service Providers who need more then only the unique identifier need to obtain an access_token. First authorize the user:
-* https://oidc.surfconext.nl/authorize?response_type=code&client_id=client_id&scope=openid&redirect_uri=redirect_uri
+```
+https://oidc.surfconext.nl/authorize?response_type=code&client_id=client_id&scope=openid&redirect_uri=redirect_uri
+```
 
 The Service Provider (e.g. OIDC client) will have received the client_id out-of-band. The redirect_uri must equals the redirect_uri that was communicatied out-of-band with SURFnet. The response - after successful authentication of the user - contains a code in the query parameter:
-* https://redirect_uri?code=AokpF3
+```
+https://redirect_uri?code=AokpF3
+```
 
 This code can be used to obtain an access_token by posting a HTTP request to https://oidc.surfconext.nl/token. The method needs to have the following headers:
 * Authorization: Basic client_id:secret (base64 encoded)
@@ -64,10 +70,14 @@ The response of the POST contains the access_token in the body:
 }
 ```
 The access_token can be used to retrieve all the user info:
-* https://oidc.surfconext.nl/userinfo
+```
+https://oidc.surfconext.nl/userinfo
+```
+
 The call to the userinfo endpoint needs to minimally have the following headers:
 * Authorization: bearer access_token (the access_token from the authorization response)
 * Content-Type: application/json
+
 The response is JSON and contains all the information the Service Provider may access (it can and will be restricted depending on the institution of the user).
 ```json
 {
