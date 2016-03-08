@@ -4,7 +4,7 @@ The OpenConext-oidc makes it possible for Service Providers - who want to join t
 
 We distinguish two types of client:
 * Service Providers who only need an identifier of the user in order to provision the user locally
-* Service Providers who need then only the identifier (e.g. name, email etc)
+* Service Providers who need more then only the identifier (e.g. name, email etc)
 
 ## ID  Token
 
