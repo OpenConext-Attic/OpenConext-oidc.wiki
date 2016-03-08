@@ -51,7 +51,12 @@ The Service Provider (e.g. OIDC client) will have received the client_id out-of-
 https://redirect_uri?code=AokpF3
 ```
 
-This code can be used to obtain an access_token by posting a HTTP request to https://oidc.surfconext.nl/token. The method needs to have the following headers:
+This code can be used to obtain an access_token by posting a HTTP request to:
+```
+https://oidc.surfconext.nl/token
+``` 
+
+The method needs to have the following headers:
 * Authorization: Basic client_id:secret (base64 encoded)
 * Content-Type: application/x-www-form-urlencoded
 
